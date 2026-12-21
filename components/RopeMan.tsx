@@ -5,8 +5,8 @@
  * Stop scrolling and the same man jumps off, walks to his spot, acts out that section
  * and explains it. Scroll again and he jumps back up to his rope.
  * There is only this one man: at the tech crates it is he who does the pushing.
- * The auto tour scrolls from section to section for the visitor, until they take over,
- * and takes them back to the top when it is done.
+ * The tour runs all the time, round and round. A scroll, tap or key holds it, and it
+ * carries on by itself once the visitor has been still for a while.
  */
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -34,6 +34,8 @@ type Stop = Action | "push";
 
 /** How long the tour stays at each stop. */
 const SHOW_SECONDS = 3;
+/** How long after the visitor last did something before the tour carries on. */
+const RESUME_SECONDS = 8;
 
 /** One thing to do with a prop in some sections, done once. No flips. */
 const ONCE: Partial<Record<Action, Move>> = { graduate: "toss", code: "launch", mail: "send" };
@@ -70,7 +72,6 @@ export function RopeMan() {
   const [climbing, setClimbing] = useState(false);
   const [guide, setGuide] = useState<Stop | null>(null);
   const [move, setMove] = useState<Move | null>(null);
-  const [quiet, setQuiet] = useState(false);
   const [tour, setTour] = useState(false);
   const [size, setSize] = useState(200);
 
@@ -284,7 +285,6 @@ export function RopeMan() {
     const mine = ++asked.current;
     wait.current = setTimeout(async () => {
       if (!returning.current) setClimbing(false);
-      if (quiet) return;
       await climbBack();
       if (mine !== asked.current) return; // the page moved again meanwhile
       const sections = stops();
@@ -304,7 +304,7 @@ export function RopeMan() {
             });
       if (section) comeDown(section.dataset.guide as Stop);
     }, 700);
-  }, [quiet, reduce, climbBack, comeDown]);
+  }, [reduce, climbBack, comeDown]);
 
   // put him on the rope, and keep him there while the rope moves
   const follow = useCallback(() => {
@@ -337,22 +337,23 @@ export function RopeMan() {
 
   // the tour starts by itself, except for visitors who ask for less motion
   useEffect(() => {
-    setTour(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
-  // any scroll, tap or key from the visitor hands control back to them
-  useEffect(() => {
-    if (!tour) return;
-    const takeOver = (e: Event) => {
-      // only his own buttons are not "taking over"; a swipe on his words is
-      if (e.target instanceof Element && e.target.closest("[data-tour] button")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setTour(true);
+    // any scroll, tap or key holds it; it carries on when they have been still a while
+    let resume: ReturnType<typeof setTimeout>;
+    const hold = () => {
       scrolling.current?.stop();
       setTour(false);
+      clearTimeout(resume);
+      resume = setTimeout(() => setTour(true), RESUME_SECONDS * 1000);
     };
-    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"];
-    inputs.forEach((type) => window.addEventListener(type, takeOver, { passive: true }));
-    return () => inputs.forEach((type) => window.removeEventListener(type, takeOver));
-  }, [tour]);
+    const inputs = ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"];
+    inputs.forEach((type) => window.addEventListener(type, hold, { passive: true }));
+    return () => {
+      clearTimeout(resume);
+      inputs.forEach((type) => window.removeEventListener(type, hold));
+    };
+  }, []);
 
   /** A slow, even scroll, so he rides the rope down with the page. */
   const glide = useCallback((top: number, done?: () => void, quick = false) => {
@@ -460,39 +461,29 @@ export function RopeMan() {
       const next = sections[sections.findIndex((el) => el.dataset.guide === at) + 1];
       if (next) goTo(next);
       else {
-        climbBack().then(() => touring.current && glide(0, () => setTour(false)));
+        climbBack().then(() => touring.current && glide(0)); // and round again
       }
     }, SHOW_SECONDS * 1000);
     return () => clearTimeout(wait);
   }, [tour, at, goTo, glide, climbBack]);
 
-  function toggleTour() {
-    if (tour) {
-      scrolling.current?.stop();
-      return setTour(false);
-    }
-    setQuiet(false);
-    setTour(true);
-    if (window.scrollY > 80) glide(0);
-    else rest();
-  }
-
-  // the button for the tour lives in the header
-  const toggle = useRef(toggleTour);
-  toggle.current = toggleTour;
+  // left somewhere with nothing to explain (between sections): move on anyway
   useEffect(() => {
-    const press = () => toggle.current();
-    const tell = () => window.dispatchEvent(new CustomEvent("tour:state", { detail: touring.current }));
-    window.addEventListener("tour:toggle", press);
-    window.addEventListener("tour:ask", tell);
-    return () => {
-      window.removeEventListener("tour:toggle", press);
-      window.removeEventListener("tour:ask", tell);
-    };
-  }, []);
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent("tour:state", { detail: tour }));
-  }, [tour]);
+    if (!tour || at) return;
+    let idle = 0;
+    let lastScroll = window.scrollY;
+    const watch = setInterval(() => {
+      const still = onRope.current && window.scrollY === lastScroll;
+      lastScroll = window.scrollY;
+      idle = still ? idle + 1 : 0;
+      if (idle < 5) return;
+      idle = 0;
+      const next = stops().find((el) => el.dataset.guide !== "push" && el.getBoundingClientRect().top > window.innerHeight * 0.3);
+      if (next) goTo(next);
+      else glide(0);
+    }, 1000);
+    return () => clearInterval(watch);
+  }, [tour, at, goTo, glide]);
 
   return (
     <>
@@ -522,17 +513,6 @@ export function RopeMan() {
                       {TITLE[guide]}
                       <span className="text-accent">.</span>
                     </p>
-                    <button
-                      type="button"
-                      aria-label="Close the guide"
-                      onClick={() => {
-                        setTour(false);
-                        setQuiet(true);
-                      }}
-                      className="-mr-2 -mt-1.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-line hover:text-ink"
-                    >
-                      ✕
-                    </button>
                   </div>
                   <p role="status" className="mt-2 text-xs leading-relaxed text-muted [overflow-wrap:anywhere] sm:text-sm">
                     {TALK[guide]}

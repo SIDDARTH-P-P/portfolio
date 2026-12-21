@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useTheme } from "@/lib/useTheme";
 import { PROFILE } from "@/lib/data";
 import { MopName } from "./MopGirl";
-import { TourButton } from "./TourButton";
 
 const LINKS = [
   { id: "about", label: "About" },
@@ -103,8 +102,6 @@ export function Nav() {
               </a>
             ))}
           </nav>
-
-          <TourButton />
 
           <ThemeToggle isLight={isLight} toggle={toggle} />
 
