@@ -4,7 +4,7 @@ import { PROFILE } from "@/lib/data";
 
 export function Footer() {
   return (
-    <footer className="px-4 sm:px-8 py-8 border-t border-line/60 bg-bg/50">
+    <footer className="pl-4 pr-16 sm:px-20 py-6 border-t border-line/60 bg-bg/50">
       <div className="mx-auto max-w-content flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted text-center sm:text-left">
         <div>
           <span className="text-ink font-medium">{PROFILE.name}</span>

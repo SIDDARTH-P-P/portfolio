@@ -177,13 +177,13 @@ export function GearHeadline({ lineOneX, lineTwoX }: { lineOneX: MotionValue<str
         onPointerMove={shine}
         onPointerLeave={leave}
         onPointerDown={spark}
-        className="w-fit max-w-full cursor-pointer select-none font-display text-[clamp(2.4rem,8.8vw,8.8vw)] uppercase leading-none max-md:w-full"
+        className="w-fit max-w-full cursor-pointer select-none font-display text-[8.8vw] uppercase leading-none max-md:w-full max-md:text-[min(calc((100vw-4.5rem)/4.98),4.5rem)]"
       >
         <span className="sr-only">Full — Stack Engineer.</span>
-        <motion.span aria-hidden="true" style={{ x: lineOneX }} className="block">
+        <motion.span aria-hidden="true" style={{ x: lineOneX }} className="block max-md:!transform-none">
           <Line id="line-one" text="Full — Stack" width={498} />
         </motion.span>
-        <motion.span aria-hidden="true" style={{ x: lineTwoX }} className="mt-[0.02em] flex justify-end md:justify-start">
+        <motion.span aria-hidden="true" style={{ x: lineTwoX }} className="mt-[0.06em] flex max-md:!transform-none">
           <Line id="line-two" text="Engineer" width={336} dot />
         </motion.span>
       </h1>

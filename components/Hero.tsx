@@ -16,27 +16,25 @@ export function Hero() {
   const lineOneX = useTransform(scrollYProgress, [0, 1], ["0%", "-16%"]);
   const lineTwoX = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const subY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-
+  
   return (
     <section data-guide="wave"
       ref={ref}
       id="top"
-      className="relative flex flex-col justify-center overflow-hidden pt-16 sm:pt-24"
+      className="relative flex flex-col justify-center overflow-hidden pt-28 sm:pt-24"
     >
-      <motion.div style={{ opacity: fade }} className="px-4 sm:px-8">
+      <motion.div style={{ opacity: fade }} className="pl-4 pr-10 sm:px-8">
         <div className="mx-auto max-w-content">
           {/* Main headline, with its gears */}
           <GearHeadline lineOneX={lineOneX} lineTwoX={lineTwoX} />
 
-          <motion.p
-            style={{ y: subY }}
-            className="mt-4 sm:mt-8 max-w-xl text-muted text-xs sm:text-base md:text-lg leading-relaxed"
+          <p
+            className="mt-4 sm:mt-8 max-w-xl text-muted text-sm sm:text-base md:text-lg leading-relaxed"
           >
             I build things end to end — a React interface, the Go, Node.js or
             Python service behind it, and the Linux box it all runs on. Currently open to full-stack
             and backend-leaning roles.
-          </motion.p>
+          </p>
         </div>
       </motion.div>
 

@@ -167,3 +167,15 @@ section, header, footer {
 @media (prefers-reduced-motion: reduce) {
   .about-shine, .stack-spin { animation: none; }
 }
+.orbit-pop { animation: orbit-pop 0.35s ease-out; }
+@keyframes orbit-pop { from { opacity: 0; transform: scale(0.6); } }
+@media (prefers-reduced-motion: reduce) { .orbit-pop { animation: none; } }
+
+/* PHONES: keep a lane on the right for the rope, so it never covers the content */
+@media (max-width: 639px) {
+  main > section:not(#top):not(#contact) > div,
+  #top > div:last-child,
+  #contact > div:last-child {
+    padding-right: 2rem;
+  }
+}
