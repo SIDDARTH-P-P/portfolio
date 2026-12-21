@@ -9,10 +9,10 @@ export function Projects() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section data-guide="code" id="projects" className="py-24 md:py-32 px-5 md:px-8 border-b border-line">
+    <section data-guide="code" id="projects" className="py-10 md:py-14 px-5 md:px-8 border-b border-line">
       <div className="mx-auto max-w-content">
         <Reveal>
-          <div className="flex items-baseline justify-between mb-10 md:mb-16 flex-wrap gap-3">
+          <div className="flex items-baseline justify-between mb-5 md:mb-8 flex-wrap gap-3">
             <p className="eyebrow">03 / Featured projects</p>
             <p className="font-mono text-xs text-muted">
               ({String(PROJECTS.length).padStart(2, "0")})

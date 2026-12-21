@@ -135,3 +135,35 @@ html { scrollbar-width: none; }
 section, header, footer {
   max-width: 100vw;
 }
+
+/* =========================================================
+   HEADLINE — the gears and light inside the letters
+   ========================================================= */
+.gear-shine { animation: gear-shine 4.5s ease-in-out infinite; }
+.gear-dot { animation: gear-blink 1.6s ease-in-out infinite; }
+@keyframes gear-shine {
+  0%, 25% { translate: 0 0; }
+  75%, 100% { translate: 720px 0; }
+}
+@keyframes gear-blink { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .gear-shine, .gear-dot { animation: none; }
+}
+
+/* ABOUT */
+.about-shine {
+  background: linear-gradient(100deg, var(--accent) 40%, var(--accent-2) 50%, var(--accent) 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: about-shine 5s linear infinite;
+}
+@keyframes about-shine { from { background-position: 100% 0; } to { background-position: -66% 0; } }
+.fact-tile:hover {
+  background-image: radial-gradient(130px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 18%, transparent), transparent);
+}
+.stack-spin { animation: stack-spin linear infinite; }
+@keyframes stack-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .about-shine, .stack-spin { animation: none; }
+}

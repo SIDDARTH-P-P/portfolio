@@ -4,7 +4,7 @@
  * A man on a rope at the right edge: how far down he hangs is how far you've scrolled.
  * Stop scrolling and the same man jumps off, walks to his spot, acts out that section
  * and explains it. Scroll again and he jumps back up to his rope.
- * There is only this one man: at the tech crates it is he who does the pushing.
+ * At the workshop he stays on his rope and the people there cheer for the visitor.
  * The tour runs all the time, round and round. A scroll, tap or key holds it, and it
  * carries on by itself once the visitor has been still for a while.
  */
@@ -17,11 +17,11 @@ import { EDUCATION, PROFILE, PROJECTS, SKILLS } from "@/lib/data";
 /** What he says in each section, keyed by the section's data-guide action. */
 const TALK: Partial<Record<Action, string>> = {
   wave: `Hi! I'm ${PROFILE.name.split(" ")[0]}, a full-stack developer in Bangalore. Scroll down and I'll show you around.`,
-  layers: "About me: I like building from end to end. I make the React screen, the Go service behind it, and run it all on Linux.",
+  layers: "About me: I like building from end to end. I make the React screen, the service behind it in Go, Node.js or Python, and run it all on Linux.",
   graduate: `My study: I'm doing a ${EDUCATION[0].degree} at ${EDUCATION[0].place}.`,
   code: `I built three things. ${PROJECTS[0].title} shows where the money goes. ${PROJECTS[1].title} lets people talk without accounts. ${PROJECTS[2].title} makes and reads barcodes.`,
   juggle: `The tools I work with: ${SKILLS.join(", ")}.`,
-  count: `In numbers: ${PROJECTS.length} featured projects and 7 core tools and languages.`,
+  count: `In numbers: ${PROJECTS.length} featured projects and ${SKILLS.length - 1} core tools and languages.`,
   mail: `I'm open to work. Write to me at ${PROFILE.email}, or find me on GitHub and LinkedIn. Thank you for visiting!`,
 };
 
@@ -29,8 +29,8 @@ const TITLE: Partial<Record<Action, string>> = {
   wave: "Hello", layers: "About me", graduate: "Education", code: "Projects", juggle: "Skills", count: "Numbers", mail: "Contact",
 };
 
-/** A place he stops: a section to explain, or the crates to push. */
-type Stop = Action | "push";
+/** A place the tour stops: a section he explains, or the workshop, which speaks for itself. */
+type Stop = Action | "crew";
 
 /** How long the tour stays at each stop. */
 const SHOW_SECONDS = 3;
@@ -91,7 +91,6 @@ export function RopeMan() {
   const wait = useRef<ReturnType<typeof setTimeout>>();
   const playing = useRef<ReturnType<typeof animate>[]>([]);
   const entered = useRef(false); // he waits above the screen until his first ride down
-  const pushing = useRef(false);
   const scrolling = useRef<ReturnType<typeof animate>>();
   const touring = useRef(false);
 
@@ -123,11 +122,6 @@ export function RopeMan() {
     playing.current = [];
     pending.current.splice(0).forEach((done) => done());
     returning.current = null;
-    // interrupted while pushing: the crates roll back by themselves
-    if (pushing.current) {
-      pushing.current = false;
-      window.dispatchEvent(new Event("strip:home"));
-    }
   }, []);
 
   /** Walk (or run) back under the rope, take hold as it reaches down, and climb. */
@@ -189,21 +183,20 @@ export function RopeMan() {
     return going;
   }, [face, hang, hung, reduce, rope, stopTravel, travel, x, y]);
 
-  /** Slide down the rope, let go, land, walk over, then explain (or push the crates). */
+  /** Slide down the rope, let go, land, walk over, then explain. */
   const comeDown = useCallback(async (stop: Stop) => {
     stopTravel();
     const trip = run.current;
     const at = places();
     const { k } = at;
 
-    const row = stop === "push" ? document.getElementById("push-row") : null;
-    if (stop === "push" && (!row || reduce)) return;
-    let spot = at.spot;
-    if (row) {
-      const box = row.getBoundingClientRect();
-      // behind the crates, hands on the last one, feet on their floor
-      spot = { x: box.right - 40 * k, y: box.bottom - 190 * k };
+    // the workshop has its own people, so he stays up here
+    if (stop === "crew") {
+      window.dispatchEvent(new Event("crew:cheer"));
+      setGuide("crew");
+      return;
     }
+    const { spot } = at;
 
     onRope.current = false;
     if (!reduce) {
@@ -252,31 +245,10 @@ export function RopeMan() {
     x.set(spot.x);
     y.set(spot.y);
 
-    if (row) {
-      face.set(-1);
-      setDoing("push");
-      pushing.current = true;
-      const start = new DOMMatrix(getComputedStyle(row).transform).m41;
-      const far = spot.x + 40 * k; // until the last crate has left the screen
-      row.style.transition = "none";
-      const wheels = Array.from(row.querySelectorAll<HTMLElement>("[data-wheel]"));
-      wheels.forEach((w) => (w.style.transition = "none"));
-      await travel(far / (159 * k), (u) => {
-        x.set(spot.x - far * u);
-        row.style.transform = `translateX(${start - far * u}px)`;
-        wheels.forEach((w) => (w.style.transform = `rotate(${((start - far * u) / (6 * k * 2 * Math.PI)) * 360}deg)`));
-      });
-      if (trip !== run.current) return;
-      pushing.current = false;
-      window.dispatchEvent(new Event("strip:reload"));
-      climbBack(); // job done, back up to his rope
-      setGuide("push");
-      return;
-    }
     face.set(1);
-    setDoing(stop as Action);
+    setDoing(stop);
     setGuide(stop);
-  }, [climbBack, face, progress, reduce, rope, stopTravel, travel, x, y]);
+  }, [face, progress, reduce, rope, stopTravel, travel, x, y]);
 
   // the page moved: back to the rope, and once it is still for a moment, down again
   const rest = useCallback(() => {
@@ -297,10 +269,10 @@ export function RopeMan() {
       const section =
         window.scrollY < 80
           ? sections[0]
-          : sections.find((el) => el.dataset.guide === "push" && !reduce && centred(el, 0.2)) ??
+          : sections.find((el) => el.dataset.guide === "crew" && !reduce && centred(el, 0.2)) ??
             sections.find((el) => {
               const box = el.getBoundingClientRect();
-              return el.dataset.guide !== "push" && box.top <= middle && box.bottom > middle;
+              return el.dataset.guide !== "crew" && box.top <= middle && box.bottom > middle;
             });
       if (section) comeDown(section.dataset.guide as Stop);
     }, 700);
@@ -376,7 +348,7 @@ export function RopeMan() {
     clearTimeout(wait.current);
     await climbBack();
     if (mine !== asked.current || !touring.current) return;
-    if (section.dataset.guide === "push" && inView) comeDown("push");
+    if (section.dataset.guide === "crew" && inView) comeDown("crew");
     else glide(scrollTarget(section));
   }, [climbBack, comeDown, glide]);
 
@@ -443,7 +415,7 @@ export function RopeMan() {
   touring.current = tour;
   useEffect(() => {
     setMove(null);
-    const next = at && at !== "push" && ONCE[at];
+    const next = at && at !== "crew" && ONCE[at];
     if (!next || reduce) return;
     const start = setTimeout(() => setMove(next), 500);
     const end = setTimeout(() => setMove(null), 500 + DURATION[next] * 1000);
@@ -463,7 +435,7 @@ export function RopeMan() {
       else {
         climbBack().then(() => touring.current && glide(0)); // and round again
       }
-    }, SHOW_SECONDS * 1000);
+    }, (at === "crew" ? 2 * SHOW_SECONDS : SHOW_SECONDS) * 1000);
     return () => clearTimeout(wait);
   }, [tour, at, goTo, glide, climbBack]);
 
@@ -478,7 +450,7 @@ export function RopeMan() {
       idle = still ? idle + 1 : 0;
       if (idle < 5) return;
       idle = 0;
-      const next = stops().find((el) => el.dataset.guide !== "push" && el.getBoundingClientRect().top > window.innerHeight * 0.3);
+      const next = stops().find((el) => el.dataset.guide !== "crew" && el.getBoundingClientRect().top > window.innerHeight * 0.3);
       if (next) goTo(next);
       else glide(0);
     }, 1000);
@@ -490,7 +462,7 @@ export function RopeMan() {
       <Rope length={rope} manX={x} manY={y} sway={sway} still={reduce} />
 
       <AnimatePresence>
-        {guide && guide !== "push" && (
+        {guide && guide !== "crew" && (
           <motion.aside
             key="guide"
             data-tour

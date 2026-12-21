@@ -27,7 +27,7 @@ export default function Home() {
       </main>
       <Footer />
       {/* room for the guide, so he never covers the footer */}
-      <div aria-hidden="true" className="h-48" />
+      <div aria-hidden="true" className="h-40" />
     </>
   );
 }

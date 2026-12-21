@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 
 export type Action = "wave" | "layers" | "graduate" | "code" | "juggle" | "count" | "mail";
 /** What his body is doing: getting from place to place, or acting out a section. */
-export type Doing = Action | "climb" | "fall" | "land" | "walk" | "run" | "push";
+export type Doing = Action | "climb" | "fall" | "land" | "walk" | "run";
 
 /** degrees; forward (the way he faces) is positive */
 type Pose = {
@@ -67,8 +67,6 @@ function acting(action: Doing, t: number): Pose {
       return walking(t);
     case "run":
       return running(t);
-    case "push":
-      return pushing(t);
     case "climb":
       return climbing(t);
   }
@@ -82,17 +80,6 @@ function running(t: number): Pose {
     lean: 14, head: -8,
     s1: -48 * s, e1: 80, s2: 48 * s, e2: 80,
     a1: 40 * s, k1: 14 + 86 * Math.max(0, Math.cos(p)), a2: -40 * s, k2: 14 + 86 * Math.max(0, -Math.cos(p)),
-  });
-}
-
-/** Leaning into a load: arms out, long slow strides. */
-function pushing(t: number): Pose {
-  const p = t * 10;
-  const s = Math.sin(p);
-  return pose({
-    lean: 28, head: -16,
-    s1: 85 + s * 2, e1: 55, s2: 82 - s * 2, e2: 55,
-    a1: -6 + 26 * s, k1: 10 + 44 * Math.max(0, Math.cos(p)), a2: -6 - 26 * s, k2: 10 + 44 * Math.max(0, -Math.cos(p)),
   });
 }
 

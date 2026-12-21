@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { Reveal } from "./Reveal";
+import { SKILLS } from "@/lib/data";
 
 function CountUp({ target, duration = 1.2 }: { target: number; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -31,12 +32,13 @@ function CountUp({ target, duration = 1.2 }: { target: number; duration?: number
 
 const STATS = [
   { target: 3, label: "Featured projects" },
-  { target: 7, label: "Core tools & languages" },
+  // REST APIs is a way of working, not a tool
+  { target: SKILLS.length - 1, label: "Core tools & languages" },
 ];
 
 export function Stats() {
   return (
-    <section data-guide="count" className="py-20 md:py-28 px-5 md:px-8 border-b border-line">
+    <section data-guide="count" className="py-10 md:py-14 px-5 md:px-8 border-b border-line">
       <div className="mx-auto max-w-content grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10 items-end">
         {STATS.map((stat, i) => (
           <Reveal key={stat.label} delay={i * 0.1}>

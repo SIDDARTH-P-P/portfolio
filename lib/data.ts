@@ -50,4 +50,4 @@ export const EDUCATION = [
   },
 ];
 
-export const SKILLS = ["Go", "React", "JavaScript", "Bash", "C", "Git", "Linux", "REST APIs"];
+export const SKILLS = ["Go", "Node.js", "Python", "React", "JavaScript", "Bash", "C", "Git", "Linux", "REST APIs"];

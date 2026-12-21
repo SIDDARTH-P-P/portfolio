@@ -35,7 +35,7 @@ export function Contact() {
         </Marquee>
       </div>
 
-      <div className="mx-auto max-w-content px-4 sm:px-6 md:px-8 py-16 sm:py-24 md:py-28">
+      <div className="mx-auto max-w-content px-4 sm:px-6 md:px-8 py-10 md:py-14">
         <Reveal>
           <p className="eyebrow mb-4">05 / Contact</p>
           <h2 className="font-display text-3xl sm:text-5xl md:text-6xl uppercase leading-tight max-w-3xl mb-4">

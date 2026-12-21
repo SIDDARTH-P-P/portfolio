@@ -12,6 +12,26 @@ const STACK = [
     ),
   },
   {
+    name: "Node.js",
+    color: "#5FA04E",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className="w-8 h-8 md:w-10 md:h-10">
+        <path d="M12 2l8.7 5v10L12 22l-8.7-5V7z" />
+        <text x="12" y="15.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" stroke="none">JS</text>
+      </svg>
+    ),
+  },
+  {
+    name: "Python",
+    color: "#4B8BBE",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className="w-8 h-8 md:w-10 md:h-10">
+        <rect x="3" y="3" width="18" height="18" rx="6" />
+        <text x="12" y="15.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" stroke="none">Py</text>
+      </svg>
+    ),
+  },
+  {
     name: "React",
     color: "#61DAFB",
     icon: (
@@ -78,15 +98,15 @@ const STACK = [
 
 export function TechStack() {
   return (
-    <section data-guide="juggle" id="stack" className="py-24 md:py-32 border-b border-line">
+    <section data-guide="juggle" id="stack" className="py-10 md:py-14 border-b border-line">
       <div className="mx-auto max-w-content px-5 md:px-8">
-        <p className="eyebrow mb-10 md:mb-14">04 / Technical stack</p>
+        <p className="eyebrow mb-6 md:mb-8">04 / Technical stack</p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {STACK.map((tech) => (
             <div
               key={tech.name}
-              className="group flex flex-col items-center gap-3 p-5 md:p-6 rounded-2xl border border-line bg-surface hover:border-accent/50 transition-all duration-300 hover:-translate-y-1"
+              className="group flex flex-col items-center gap-3 p-4 rounded-2xl border border-line bg-surface hover:border-accent/50 transition-all duration-300 hover:-translate-y-1"
             >
               <span style={{ color: tech.color }} className="transition-transform duration-300 group-hover:scale-110">
                 {tech.icon}
