@@ -66,20 +66,9 @@ body {
   outline-offset: 3px;
 }
 
-/* thin, on-brand scrollbar (webkit) */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
-}
+/* no scrollbar: the man on the rope shows how far down you are */
+html { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
 
 /* =========================================================
    MARQUEE — infinite horizontal ticker, two directions
@@ -138,17 +127,6 @@ body {
   background-repeat: no-repeat;
   background-position: right 14px center;
   padding-right: 40px;
-}
-
-/* =========================================================
-   CONSOLE — hidden scrollbar with smooth scroll
-   ========================================================= */
-.console-scroll {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-}
-.console-scroll::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
 }
 
 /* =========================================================

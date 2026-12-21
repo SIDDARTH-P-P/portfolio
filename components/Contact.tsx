@@ -23,7 +23,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="border-b border-line">
+    <section data-guide="mail" id="contact" className="border-b border-line">
       {/* Infinite scrolling marquee banner */}
       <div className="py-3 border-y border-line overflow-hidden bg-surface/30">
         <Marquee className="font-display text-2xl sm:text-4xl md:text-5xl uppercase text-accent">

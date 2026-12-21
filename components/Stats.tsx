@@ -36,7 +36,7 @@ const STATS = [
 
 export function Stats() {
   return (
-    <section className="py-20 md:py-28 px-5 md:px-8 border-b border-line">
+    <section data-guide="count" className="py-20 md:py-28 px-5 md:px-8 border-b border-line">
       <div className="mx-auto max-w-content grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10 items-end">
         {STATS.map((stat, i) => (
           <Reveal key={stat.label} delay={i * 0.1}>

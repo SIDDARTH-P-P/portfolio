@@ -3,7 +3,7 @@ import { EDUCATION } from "@/lib/data";
 
 export function Education() {
   return (
-    <section id="education" className="py-24 md:py-32 px-5 md:px-8 border-b border-line">
+    <section data-guide="graduate" id="education" className="py-24 md:py-32 px-5 md:px-8 border-b border-line">
       <div className="mx-auto max-w-content">
         <Reveal>
           <div className="flex items-baseline justify-between mb-10 md:mb-16 flex-wrap gap-3">

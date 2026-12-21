@@ -3,7 +3,7 @@ import { PROFILE } from "@/lib/data";
 
 export function About() {
   return (
-    <section id="about" className="pt-8 sm:pt-20 pb-16 sm:pb-32 px-4 sm:px-6 md:px-8 border-b border-line">
+    <section data-guide="layers" id="about" className="pt-8 sm:pt-20 pb-16 sm:pb-32 px-4 sm:px-6 md:px-8 border-b border-line">
       <div className="mx-auto max-w-content">
         <Reveal>
           <p className="eyebrow mb-4">01 / About</p>

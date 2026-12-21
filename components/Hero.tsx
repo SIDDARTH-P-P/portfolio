@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { Marquee } from "./Marquee";
+import { PushStrip } from "./PushStrip";
 
 const TICKER = ["GO", "REACT", "JAVASCRIPT", "BASH", "C", "GIT", "LINUX"];
 
@@ -19,7 +19,7 @@ export function Hero() {
   const subY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
 
   return (
-    <section
+    <section data-guide="wave"
       ref={ref}
       id="top"
       className="relative flex flex-col justify-center overflow-hidden pt-16 sm:pt-28 pb-4 sm:pb-8 md:min-h-[100svh]"
@@ -53,16 +53,9 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* Marquee Ticker */}
-      <div className="mt-6 sm:mt-12 border-y border-line py-2.5 sm:py-4">
-        <Marquee className="font-mono text-[0.7rem] sm:text-base tracking-widest text-muted">
-          {TICKER.map((t, i) => (
-            <span key={i} className="flex items-center gap-3 sm:gap-6 pr-4 sm:pr-6">
-              {t}
-              <span className="text-accent">◆</span>
-            </span>
-          ))}
-        </Marquee>
+      {/* Tech ticker, pushed along by hand */}
+      <div className="mt-6 sm:mt-12 border-y border-line">
+        <PushStrip items={TICKER} />
       </div>
 
       {/* Scroll indicator — shown on desktop */}

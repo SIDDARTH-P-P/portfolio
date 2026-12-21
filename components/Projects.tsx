@@ -9,7 +9,7 @@ export function Projects() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="projects" className="py-24 md:py-32 px-5 md:px-8 border-b border-line">
+    <section data-guide="code" id="projects" className="py-24 md:py-32 px-5 md:px-8 border-b border-line">
       <div className="mx-auto max-w-content">
         <Reveal>
           <div className="flex items-baseline justify-between mb-10 md:mb-16 flex-wrap gap-3">

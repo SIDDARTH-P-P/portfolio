@@ -7,15 +7,14 @@ import { TechStack } from "@/components/TechStack";
 import { Stats } from "@/components/Stats";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { ScrollProgress } from "@/components/ScrollProgress";
 import { CursorGlow } from "@/components/CursorGlow";
-import { Console } from "@/components/Console";
+import { RopeMan } from "@/components/RopeMan";
 
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
       <CursorGlow />
+      <RopeMan />
       <Nav />
       <main>
         <Hero />
@@ -27,7 +26,8 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <Console />
+      {/* room for the guide, so he never covers the footer */}
+      <div aria-hidden="true" className="h-48" />
     </>
   );
 }

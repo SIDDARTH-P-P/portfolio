@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "@/lib/useTheme";
 import { PROFILE } from "@/lib/data";
+import { MopName } from "./MopGirl";
+import { TourButton } from "./TourButton";
 
 const LINKS = [
   { id: "about", label: "About" },
@@ -78,9 +80,7 @@ export function Nav() {
         {/* Left: Identity info — fully visible on all screen sizes */}
         <div className="flex items-center gap-4 sm:gap-8 min-w-0">
           <div className="min-w-0 flex flex-col justify-center">
-            <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink truncate leading-tight font-semibold">
-              {PROFILE.name}
-            </p>
+            <MopName name={PROFILE.name} />
             <p className="font-mono text-[0.58rem] sm:text-[0.65rem] md:text-xs uppercase tracking-widest text-muted truncate leading-tight mt-0.5">
               {PROFILE.location} <span className="opacity-40">·</span> {PROFILE.role}
             </p>
@@ -103,6 +103,8 @@ export function Nav() {
               </a>
             ))}
           </nav>
+
+          <TourButton />
 
           <ThemeToggle isLight={isLight} toggle={toggle} />
 

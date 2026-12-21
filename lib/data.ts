@@ -45,14 +45,8 @@ export const EDUCATION = [
   {
     period: "2023 — Present",
     degree: "Bachelor of Computer Applications (BCA)",
-    place: "IGNOU",
+    place: "VGU",
     status: "Pursuing",
-  },
-  {
-    period: "2020 — 2023",
-    degree: "Diploma in Computer Engineering",
-    place: "MPTC Vadakara",
-    status: "Completed",
   },
 ];
 

@@ -78,7 +78,7 @@ const STACK = [
 
 export function TechStack() {
   return (
-    <section id="stack" className="py-24 md:py-32 border-b border-line">
+    <section data-guide="juggle" id="stack" className="py-24 md:py-32 border-b border-line">
       <div className="mx-auto max-w-content px-5 md:px-8">
         <p className="eyebrow mb-10 md:mb-14">04 / Technical stack</p>
 
